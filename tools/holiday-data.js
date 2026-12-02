@@ -9,10 +9,12 @@ const HOLIDAYS = [
     key: 'obon',
     label: 'お盆',
     file: 'obon.xlsx',
+    legacyPeriodHeader: 'お盆期間',
     columns: [
       { key: 'normalDelivery', header: 'お盆期間納期' },
       { key: 'deadline', header: '締切時間' },
-      { key: 'period', header: 'お盆期間' },
+      { key: 'periodStart', header: '期間開始日', dateFormat: 'yyyy/m/d' },
+      { key: 'periodEnd', header: '期間終了日', dateFormat: 'yyyy/m/d' },
       { key: 'beforeHolidayDeadline', header: '期間前締切' },
       { key: 'afterHolidayDeadline', header: '期間後締切' },
     ],
@@ -21,10 +23,12 @@ const HOLIDAYS = [
     key: 'goldenWeek',
     label: 'ゴールデンウィーク',
     file: 'goldenWeek.xlsx',
+    legacyPeriodHeader: 'ゴールデンウィーク期間',
     columns: [
       { key: 'normalDelivery', header: 'ゴールデンウィーク期間納期' },
       { key: 'deadline', header: '締切時間' },
-      { key: 'period', header: 'ゴールデンウィーク期間' },
+      { key: 'periodStart', header: '期間開始日', dateFormat: 'yyyy/m/d' },
+      { key: 'periodEnd', header: '期間終了日', dateFormat: 'yyyy/m/d' },
       { key: 'beforeHolidayDeadline', header: '期間前締切' },
       { key: 'afterHolidayDeadline', header: '期間後締切' },
     ],
@@ -33,9 +37,11 @@ const HOLIDAYS = [
     key: 'yearEndNewYear',
     label: '年末年始',
     file: 'yearEndNewYear.xlsx',
+    legacyPeriodHeader: '年末年始期間',
     columns: [
       { key: 'normalDelivery', header: '通常納期' },
-      { key: 'period', header: '年末年始期間' },
+      { key: 'periodStart', header: '期間開始日', dateFormat: 'yyyy/m/d' },
+      { key: 'periodEnd', header: '期間終了日', dateFormat: 'yyyy/m/d' },
       { key: 'beforeHolidayDeadline', header: '年内に届く最終ご注文日' },
       { key: 'afterHolidayDeadline', header: '年初すぐに届くご注文日' },
     ],
@@ -71,6 +77,122 @@ function readExcelString(row, columnIndex, label) {
     throw new Error(`${label} は文字列で入力してください。`);
   }
   return value;
+}
+
+function makeDate(year, month, day, label) {
+  const date = new Date(year, month - 1, day);
+  if (
+    date.getFullYear() !== year
+    || date.getMonth() !== month - 1
+    || date.getDate() !== day
+  ) {
+    throw new Error(`${label} の日付が正しくありません。`);
+  }
+  return date;
+}
+
+function readExcelDate(value, label) {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return makeDate(value.getFullYear(), value.getMonth() + 1, value.getDate(), label);
+  }
+  if (typeof value === 'string') {
+    const fullDate = value.trim().match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/);
+    if (fullDate) {
+      return makeDate(Number(fullDate[1]), Number(fullDate[2]), Number(fullDate[3]), label);
+    }
+  }
+  throw new Error(`${label} はExcelの日付形式で入力してください。`);
+}
+
+const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+
+function formatPeriodDate(date, includeYear) {
+  const prefix = includeYear ? `${date.getFullYear()}/` : '';
+  return `${prefix}${date.getMonth() + 1}/${date.getDate()}(${WEEKDAYS[date.getDay()]})`;
+}
+
+function formatPeriod(start, end, holiday, label) {
+  const emptyStart = start == null || start === '' || start === '-';
+  const emptyEnd = end == null || end === '' || end === '-';
+  if (emptyStart && emptyEnd) return '-';
+  if (emptyStart || emptyEnd) {
+    throw new Error(`${label} は開始日と終了日の両方を入力してください。`);
+  }
+
+  const startDate = readExcelDate(start, `${label}の開始日`);
+  const endDate = readExcelDate(end, `${label}の終了日`);
+  if (endDate < startDate) {
+    throw new Error(`${label} の終了日は開始日以降の日付にしてください。`);
+  }
+  const includeYear = holiday.key === 'yearEndNewYear';
+  const startText = formatPeriodDate(startDate, includeYear);
+  const endText = formatPeriodDate(endDate, includeYear);
+  return includeYear ? `${startText}～<br>${endText}` : `${startText}～ ${endText}`;
+}
+
+function parseLegacyPeriod(value, holiday, label) {
+  if (value == null || value === '' || value === '-') {
+    return { periodStart: '', periodEnd: '' };
+  }
+  if (typeof value !== 'string') {
+    throw new Error(`${label} の既存期間を読み取れません: ${value}`);
+  }
+  const normalized = value
+    .replace(/\uFF08/g, '(')
+    .replace(/\uFF09/g, ')')
+    .trim();
+  const range = normalized.split(/\s*[~\u301C\uFF5E]\s*/);
+  const endpointPattern = /^(?:(\d{4})\/)?(\d{1,2})\/(\d{1,2})(?:\(([^)]*)\))?$/;
+  if (range.length !== 2) {
+    throw new Error(`${label} の既存期間を開始日・終了日に分けられません: ${value}`);
+  }
+  const endpoints = range.map((part) => {
+    const match = part.trim().match(endpointPattern);
+    if (!match) {
+      throw new Error(`${label} の既存期間の日付を読み取れません: ${value}`);
+    }
+    return {
+      year: match[1] ? Number(match[1]) : null,
+      month: Number(match[2]),
+      day: Number(match[3]),
+      weekday: match[4] || null,
+    };
+  });
+
+  const [start, end] = endpoints;
+  const inferredYears = [];
+  if (start.year != null) {
+    inferredYears.push(start.year);
+  } else {
+    const currentYear = new Date().getFullYear();
+    for (let year = currentYear - 20; year <= currentYear + 20; year += 1) {
+      const startDate = makeDate(year, start.month, start.day, label);
+      const endYear = end.year ?? (
+        end.month < start.month || (end.month === start.month && end.day < start.day)
+          ? year + 1
+          : year
+      );
+      const endDate = makeDate(endYear, end.month, end.day, label);
+      const startMatches = !start.weekday || WEEKDAYS[startDate.getDay()] === start.weekday;
+      const endMatches = !end.weekday || WEEKDAYS[endDate.getDay()] === end.weekday;
+      if (startMatches && endMatches) inferredYears.push(year);
+    }
+    if (inferredYears.length === 0) {
+      throw new Error(`${label} の既存期間に記載された曜日から年を判断できません: ${value}`);
+    }
+    inferredYears.sort((a, b) => Math.abs(a - currentYear) - Math.abs(b - currentYear));
+  }
+
+  const startYear = start.year ?? inferredYears[0];
+  const endYear = end.year ?? (
+    end.month < start.month || (end.month === start.month && end.day < start.day)
+      ? startYear + 1
+      : startYear
+  );
+  return {
+    periodStart: makeDate(startYear, start.month, start.day, label),
+    periodEnd: makeDate(endYear, end.month, end.day, label),
+  };
 }
 
 function readOnlyClub(value, label) {
@@ -128,13 +250,34 @@ async function loadExistingValues(holiday, source) {
       );
     }
     const values = {};
-    for (const column of holiday.columns) {
+    for (const column of holiday.columns.filter(
+      item => item.key !== 'periodStart' && item.key !== 'periodEnd',
+    )) {
       const oldColumn = headerIndexes.get(oldHeaders[column.key])
         || headerIndexes.get(legacyHeaderAliases[column.key]);
       if (!oldColumn) {
         throw new Error(`${holiday.file} に「${oldHeaders[column.key]}」列がありません。`);
       }
       values[column.key] = getCellValue(row, oldColumn);
+    }
+    const periodStartColumn = headerIndexes.get(oldHeaders.periodStart);
+    const periodEndColumn = headerIndexes.get(oldHeaders.periodEnd);
+    if (periodStartColumn && periodEndColumn) {
+      values.periodStart = getCellValue(row, periodStartColumn);
+      values.periodEnd = getCellValue(row, periodEndColumn);
+    } else {
+      const oldPeriodColumn = headerIndexes.get(holiday.legacyPeriodHeader);
+      if (!oldPeriodColumn) {
+        throw new Error(`${holiday.file} に期間列「${holiday.legacyPeriodHeader}」がありません。`);
+      }
+      Object.assign(
+        values,
+        parseLegacyPeriod(
+          getCellValue(row, oldPeriodColumn),
+          holiday,
+          `${holiday.file} ${index + 2}行目`,
+        ),
+      );
     }
     const onlyClubColumn = headerIndexes.get(oldHeaders.onlyClub)
       || headerIndexes.get(legacyHeaderAliases.onlyClub);
@@ -165,7 +308,10 @@ async function createTemplates({ refresh = false } = {}) {
       header: column.header,
       key: column.key,
       width: column.width,
-      style: { numFmt: '@', alignment: { vertical: 'top', wrapText: true } },
+      style: {
+        numFmt: column.dateFormat || '@',
+        alignment: { vertical: 'top', wrapText: true },
+      },
     }));
     sheet.views = [{ state: 'frozen', ySplit: 1 }];
     sheet.autoFilter = {
@@ -197,6 +343,25 @@ async function createTemplates({ refresh = false } = {}) {
         allowBlank: true,
         formulae: ['"○"'],
       };
+      columns.forEach((column, columnIndex) => {
+        if (!column.dateFormat) return;
+        sheet.getCell(index + 2, columnIndex + 1).dataValidation = {
+          type: 'date',
+          operator: 'between',
+          allowBlank: true,
+          formulae: [
+            new Date(Date.UTC(2000, 0, 1)),
+            new Date(Date.UTC(2100, 11, 31)),
+          ],
+          showInputMessage: true,
+          promptTitle: '日付を入力',
+          prompt: 'Excelの日付として入力してください。',
+          showErrorMessage: true,
+          errorStyle: 'stop',
+          errorTitle: '日付を確認してください',
+          error: '2000/1/1から2100/12/31までの日付を入力してください。',
+        };
+      });
     });
 
     const guide = workbook.addWorksheet('入力方法');
@@ -206,6 +371,9 @@ async function createTemplates({ refresh = false } = {}) {
       ['「商品データ」シートの2行目以降を編集してください。'],
       ['Excelには商品名と、サイトに表示する納期・期間・注文日だけを記載します。'],
       ['「clubのみ」は空欄ならfalse、○を入力するとtrueです。'],
+      ['期間は開始日と終了日の2列にExcelの日付として入力してください。お盆・GWは年を含めて入力し、年末年始は年をまたぐ場合それぞれの年を入力します。'],
+      ['変換時に曜日を自動計算します。期間の両方を空欄にするとJSONでは「-」になります。'],
+      ['日付セルには日付入力規則を設定しています。Excelのバージョンによってはカレンダーが表示されますが、標準機能として常にカレンダー選択が使えるわけではありません。'],
       ['納期・期間・注文日は文字列で入力してください（例：12/25(金)、3営業日後）。'],
       ['商品名は変更せず、行の並び替えや削除をしないでください。商品情報との照合に使います。'],
       ['更新後、プロジェクトのルートで npm run holiday:convert を実行すると3種類のJSONを出力します。'],
@@ -268,13 +436,21 @@ async function readHolidayWorkbook(holiday) {
       `${label}のclubのみ`,
     );
     const delivery = {};
-    for (const column of holiday.columns) {
+    for (const column of holiday.columns.filter(
+      item => item.key !== 'periodStart' && item.key !== 'periodEnd',
+    )) {
       delivery[column.key] = readExcelString(
         row,
         columnIndexes.get(column.key),
         `${label}の${column.header}`,
       );
     }
+    delivery.period = formatPeriod(
+      getCellValue(row, columnIndexes.get('periodStart')),
+      getCellValue(row, columnIndexes.get('periodEnd')),
+      holiday,
+      `${label}の期間`,
+    );
     delivery.hasDelay = delivery.beforeHolidayDeadline !== '-'
       || delivery.afterHolidayDeadline !== '-';
     products.push({

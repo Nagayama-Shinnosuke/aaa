@@ -6,9 +6,9 @@
     "goldenWeek": {
       "normalDelivery": "翌営業日",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -19,9 +19,9 @@
     "goldenWeek": {
       "normalDelivery": "3営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -32,9 +32,9 @@
     "goldenWeek": {
       "normalDelivery": "2営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -45,9 +45,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -58,9 +58,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -71,9 +71,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -84,9 +84,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -97,9 +97,9 @@
     "goldenWeek": {
       "normalDelivery": "6営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -110,9 +110,9 @@
     "goldenWeek": {
       "normalDelivery": "3営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -123,9 +123,9 @@
     "goldenWeek": {
       "normalDelivery": "5営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -136,9 +136,9 @@
     "goldenWeek": {
       "normalDelivery": "7営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -149,9 +149,9 @@
     "goldenWeek": {
       "normalDelivery": "11営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -162,9 +162,9 @@
     "goldenWeek": {
       "normalDelivery": "13営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -175,9 +175,9 @@
     "goldenWeek": {
       "normalDelivery": "3営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -188,9 +188,9 @@
     "goldenWeek": {
       "normalDelivery": "3営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -201,9 +201,9 @@
     "goldenWeek": {
       "normalDelivery": "7営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -214,9 +214,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後3時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -227,9 +227,9 @@
     "goldenWeek": {
       "normalDelivery": "2営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -240,9 +240,9 @@
     "goldenWeek": {
       "normalDelivery": "2営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -253,9 +253,9 @@
     "goldenWeek": {
       "normalDelivery": "2営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -266,9 +266,9 @@
     "goldenWeek": {
       "normalDelivery": "2営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -279,9 +279,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -292,9 +292,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -305,9 +305,9 @@
     "goldenWeek": {
       "normalDelivery": "7営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -318,9 +318,9 @@
     "goldenWeek": {
       "normalDelivery": "5営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -331,9 +331,9 @@
     "goldenWeek": {
       "normalDelivery": "3営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -344,9 +344,9 @@
     "goldenWeek": {
       "normalDelivery": "6営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -357,9 +357,9 @@
     "goldenWeek": {
       "normalDelivery": "1営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -370,9 +370,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -383,9 +383,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -396,9 +396,9 @@
     "goldenWeek": {
       "normalDelivery": "2営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -409,9 +409,9 @@
     "goldenWeek": {
       "normalDelivery": "6営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -422,9 +422,9 @@
     "goldenWeek": {
       "normalDelivery": "6営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -435,9 +435,9 @@
     "goldenWeek": {
       "normalDelivery": "9営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -448,9 +448,9 @@
     "goldenWeek": {
       "normalDelivery": "8営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -461,9 +461,9 @@
     "goldenWeek": {
       "normalDelivery": "12営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -474,9 +474,9 @@
     "goldenWeek": {
       "normalDelivery": "20営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -487,9 +487,9 @@
     "goldenWeek": {
       "normalDelivery": "6営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -500,9 +500,9 @@
     "goldenWeek": {
       "normalDelivery": "７営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -513,9 +513,9 @@
     "goldenWeek": {
       "normalDelivery": "16営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -526,9 +526,9 @@
     "goldenWeek": {
       "normalDelivery": "19営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -539,9 +539,9 @@
     "goldenWeek": {
       "normalDelivery": "21営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -552,9 +552,9 @@
     "goldenWeek": {
       "normalDelivery": "24営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -565,9 +565,9 @@
     "goldenWeek": {
       "normalDelivery": "26営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -578,9 +578,9 @@
     "goldenWeek": {
       "normalDelivery": "29営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -591,9 +591,9 @@
     "goldenWeek": {
       "normalDelivery": "9営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -604,9 +604,9 @@
     "goldenWeek": {
       "normalDelivery": "８営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -617,9 +617,9 @@
     "goldenWeek": {
       "normalDelivery": "1営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -630,9 +630,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -643,9 +643,9 @@
     "goldenWeek": {
       "normalDelivery": "3営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -656,9 +656,9 @@
     "goldenWeek": {
       "normalDelivery": "5営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -669,9 +669,9 @@
     "goldenWeek": {
       "normalDelivery": "7営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -682,9 +682,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -695,9 +695,9 @@
     "goldenWeek": {
       "normalDelivery": "18営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -708,9 +708,9 @@
     "goldenWeek": {
       "normalDelivery": "1営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -721,9 +721,9 @@
     "goldenWeek": {
       "normalDelivery": "3営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -734,9 +734,9 @@
     "goldenWeek": {
       "normalDelivery": "3営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -747,9 +747,9 @@
     "goldenWeek": {
       "normalDelivery": "1営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -760,9 +760,9 @@
     "goldenWeek": {
       "normalDelivery": "3営業日後",
       "deadline": "午前11時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -773,9 +773,9 @@
     "goldenWeek": {
       "normalDelivery": "5営業日後",
       "deadline": "午前11時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -786,9 +786,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午前11時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -799,9 +799,9 @@
     "goldenWeek": {
       "normalDelivery": "翌営業日",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -812,9 +812,9 @@
     "goldenWeek": {
       "normalDelivery": "8営業日後",
       "deadline": "午前11時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -825,9 +825,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午前11時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -838,9 +838,9 @@
     "goldenWeek": {
       "normalDelivery": "11営業日後",
       "deadline": "午前11時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -851,9 +851,9 @@
     "goldenWeek": {
       "normalDelivery": "15営業日後",
       "deadline": "午前11時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -864,9 +864,9 @@
     "goldenWeek": {
       "normalDelivery": "9営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -877,9 +877,9 @@
     "goldenWeek": {
       "normalDelivery": "11営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -890,9 +890,9 @@
     "goldenWeek": {
       "normalDelivery": "6営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -903,9 +903,9 @@
     "goldenWeek": {
       "normalDelivery": "9営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -916,9 +916,9 @@
     "goldenWeek": {
       "normalDelivery": "6営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -929,9 +929,9 @@
     "goldenWeek": {
       "normalDelivery": "8営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -942,9 +942,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -955,9 +955,9 @@
     "goldenWeek": {
       "normalDelivery": "6営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -968,9 +968,9 @@
     "goldenWeek": {
       "normalDelivery": "5営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -981,9 +981,9 @@
     "goldenWeek": {
       "normalDelivery": "6営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -994,9 +994,9 @@
     "goldenWeek": {
       "normalDelivery": "1営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1007,9 +1007,9 @@
     "goldenWeek": {
       "normalDelivery": "3営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1020,9 +1020,9 @@
     "goldenWeek": {
       "normalDelivery": "8営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1033,9 +1033,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1046,9 +1046,9 @@
     "goldenWeek": {
       "normalDelivery": "8営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1059,9 +1059,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1072,9 +1072,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1085,9 +1085,9 @@
     "goldenWeek": {
       "normalDelivery": "8営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1098,9 +1098,9 @@
     "goldenWeek": {
       "normalDelivery": "16営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1111,9 +1111,9 @@
     "goldenWeek": {
       "normalDelivery": "6営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1124,9 +1124,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1137,9 +1137,9 @@
     "goldenWeek": {
       "normalDelivery": "15営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1150,9 +1150,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1163,9 +1163,9 @@
     "goldenWeek": {
       "normalDelivery": "5営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1176,9 +1176,9 @@
     "goldenWeek": {
       "normalDelivery": "5営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1189,9 +1189,9 @@
     "goldenWeek": {
       "normalDelivery": "15営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1202,9 +1202,9 @@
     "goldenWeek": {
       "normalDelivery": "18営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1215,9 +1215,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1228,9 +1228,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1241,9 +1241,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1254,9 +1254,9 @@
     "goldenWeek": {
       "normalDelivery": "2営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1267,9 +1267,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1280,9 +1280,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1293,9 +1293,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1306,9 +1306,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1319,9 +1319,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1332,9 +1332,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1345,9 +1345,9 @@
     "goldenWeek": {
       "normalDelivery": "20営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1358,9 +1358,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1371,9 +1371,9 @@
     "goldenWeek": {
       "normalDelivery": "25営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1384,9 +1384,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1397,9 +1397,9 @@
     "goldenWeek": {
       "normalDelivery": "9営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1410,9 +1410,9 @@
     "goldenWeek": {
       "normalDelivery": "13営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1423,9 +1423,9 @@
     "goldenWeek": {
       "normalDelivery": "21営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1436,9 +1436,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1449,9 +1449,9 @@
     "goldenWeek": {
       "normalDelivery": "9営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1462,9 +1462,9 @@
     "goldenWeek": {
       "normalDelivery": "12営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1475,9 +1475,9 @@
     "goldenWeek": {
       "normalDelivery": "15営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1488,9 +1488,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1501,9 +1501,9 @@
     "goldenWeek": {
       "normalDelivery": "13営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1514,9 +1514,9 @@
     "goldenWeek": {
       "normalDelivery": "16営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1527,9 +1527,9 @@
     "goldenWeek": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1540,9 +1540,9 @@
     "goldenWeek": {
       "normalDelivery": "9営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1553,9 +1553,9 @@
     "goldenWeek": {
       "normalDelivery": "12営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1566,9 +1566,9 @@
     "goldenWeek": {
       "normalDelivery": "15営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1579,9 +1579,9 @@
     "goldenWeek": {
       "normalDelivery": "10営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1592,9 +1592,9 @@
     "goldenWeek": {
       "normalDelivery": "13営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   },
@@ -1605,9 +1605,9 @@
     "goldenWeek": {
       "normalDelivery": "16営業日後",
       "deadline": "午後1時",
-      "period": "-",
       "beforeHolidayDeadline": "-",
       "afterHolidayDeadline": "-",
+      "period": "-",
       "hasDelay": false
     }
   }
