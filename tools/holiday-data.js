@@ -9,41 +9,44 @@ const HOLIDAYS = [
     key: 'obon',
     label: 'お盆',
     file: 'obon.xlsx',
+    includeYear: false,
     legacyPeriodHeader: 'お盆期間',
     columns: [
       { key: 'normalDelivery', header: 'お盆期間納期' },
       { key: 'deadline', header: '締切時間' },
-      { key: 'periodStart', header: '期間開始日', dateFormat: 'yyyy/m/d' },
-      { key: 'periodEnd', header: '期間終了日', dateFormat: 'yyyy/m/d' },
-      { key: 'beforeHolidayDeadline', header: '期間前締切' },
-      { key: 'afterHolidayDeadline', header: '期間後締切' },
+      { key: 'periodStart', header: '期間開始日', dateFormat: 'm/d(aaa)' },
+      { key: 'periodEnd', header: '期間終了日', dateFormat: 'm/d(aaa)' },
+      { key: 'beforeHolidayDeadline', header: '期間前締切', dateFormat: 'm/d(aaa)' },
+      { key: 'afterHolidayDeadline', header: '期間後締切', dateFormat: 'm/d(aaa)' },
     ],
   },
   {
     key: 'goldenWeek',
     label: 'ゴールデンウィーク',
     file: 'goldenWeek.xlsx',
+    includeYear: false,
     legacyPeriodHeader: 'ゴールデンウィーク期間',
     columns: [
       { key: 'normalDelivery', header: 'ゴールデンウィーク期間納期' },
       { key: 'deadline', header: '締切時間' },
-      { key: 'periodStart', header: '期間開始日', dateFormat: 'yyyy/m/d' },
-      { key: 'periodEnd', header: '期間終了日', dateFormat: 'yyyy/m/d' },
-      { key: 'beforeHolidayDeadline', header: '期間前締切' },
-      { key: 'afterHolidayDeadline', header: '期間後締切' },
+      { key: 'periodStart', header: '期間開始日', dateFormat: 'm/d(aaa)' },
+      { key: 'periodEnd', header: '期間終了日', dateFormat: 'm/d(aaa)' },
+      { key: 'beforeHolidayDeadline', header: '期間前締切', dateFormat: 'm/d(aaa)' },
+      { key: 'afterHolidayDeadline', header: '期間後締切', dateFormat: 'm/d(aaa)' },
     ],
   },
   {
     key: 'yearEndNewYear',
     label: '年末年始',
     file: 'yearEndNewYear.xlsx',
+    includeYear: true,
     legacyPeriodHeader: '年末年始期間',
     columns: [
       { key: 'normalDelivery', header: '通常納期' },
-      { key: 'periodStart', header: '期間開始日', dateFormat: 'yyyy/m/d' },
-      { key: 'periodEnd', header: '期間終了日', dateFormat: 'yyyy/m/d' },
-      { key: 'beforeHolidayDeadline', header: '年内に届く最終ご注文日' },
-      { key: 'afterHolidayDeadline', header: '年初すぐに届くご注文日' },
+      { key: 'periodStart', header: '期間開始日', dateFormat: 'yyyy/m/d(aaa)' },
+      { key: 'periodEnd', header: '期間終了日', dateFormat: 'yyyy/m/d(aaa)' },
+      { key: 'beforeHolidayDeadline', header: '年内に届く最終ご注文日', dateFormat: 'yyyy/m/d(aaa)' },
+      { key: 'afterHolidayDeadline', header: '年初すぐに届くご注文日', dateFormat: 'yyyy/m/d(aaa)' },
     ],
   },
 ];
@@ -124,10 +127,14 @@ function formatPeriod(start, end, holiday, label) {
   if (endDate < startDate) {
     throw new Error(`${label} の終了日は開始日以降の日付にしてください。`);
   }
-  const includeYear = holiday.key === 'yearEndNewYear';
-  const startText = formatPeriodDate(startDate, includeYear);
-  const endText = formatPeriodDate(endDate, includeYear);
-  return includeYear ? `${startText}～<br>${endText}` : `${startText}～ ${endText}`;
+  const startText = formatPeriodDate(startDate, holiday.includeYear);
+  const endText = formatPeriodDate(endDate, holiday.includeYear);
+  return holiday.includeYear ? `${startText}～<br>${endText}` : `${startText}～ ${endText}`;
+}
+
+function formatDateCell(value, holiday, label) {
+  if (value == null || value === '' || value === '-') return '-';
+  return formatPeriodDate(readExcelDate(value, label), holiday.includeYear);
 }
 
 function parseLegacyPeriod(value, holiday, label) {
@@ -195,6 +202,26 @@ function parseLegacyPeriod(value, holiday, label) {
   };
 }
 
+function parseLegacyDate(value, label) {
+  if (value == null || value === '' || value === '-') return '';
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return makeDate(value.getFullYear(), value.getMonth() + 1, value.getDate(), label);
+  }
+  if (typeof value !== 'string') {
+    throw new Error(`${label} の日付を読み取れません: ${value}`);
+  }
+  const normalized = value
+    .replace(/\uFF08/g, '(')
+    .replace(/\uFF09/g, ')')
+    .trim();
+  const match = normalized.match(/^(?:(\d{4})\/)?(\d{1,2})\/(\d{1,2})(?:\(([^)]*)\))?$/);
+  if (!match) {
+    throw new Error(`${label} の日付を読み取れません: ${value}`);
+  }
+  const year = match[1] ? Number(match[1]) : new Date().getFullYear();
+  return makeDate(year, Number(match[2]), Number(match[3]), label);
+}
+
 function readOnlyClub(value, label) {
   if (value == null || value === '') return false;
   if (value === '○') return true;
@@ -250,9 +277,7 @@ async function loadExistingValues(holiday, source) {
       );
     }
     const values = {};
-    for (const column of holiday.columns.filter(
-      item => item.key !== 'periodStart' && item.key !== 'periodEnd',
-    )) {
+    for (const column of holiday.columns.filter(item => !item.dateFormat)) {
       const oldColumn = headerIndexes.get(oldHeaders[column.key])
         || headerIndexes.get(legacyHeaderAliases[column.key]);
       if (!oldColumn) {
@@ -277,6 +302,19 @@ async function loadExistingValues(holiday, source) {
           holiday,
           `${holiday.file} ${index + 2}行目`,
         ),
+      );
+    }
+    for (const column of holiday.columns.filter(
+      item => item.dateFormat && item.key !== 'periodStart' && item.key !== 'periodEnd',
+    )) {
+      const oldColumn = headerIndexes.get(oldHeaders[column.key])
+        || headerIndexes.get(legacyHeaderAliases[column.key]);
+      if (!oldColumn) {
+        throw new Error(`${holiday.file} に「${oldHeaders[column.key]}」列がありません。`);
+      }
+      values[column.key] = parseLegacyDate(
+        getCellValue(row, oldColumn),
+        `${holiday.file} ${index + 2}行目の${column.header}`,
       );
     }
     const onlyClubColumn = headerIndexes.get(oldHeaders.onlyClub)
@@ -336,6 +374,24 @@ async function createTemplates({ refresh = false } = {}) {
         ...delivery,
         ...(existingValues ? existingValues[index] : {}),
       };
+      if (!existingValues) {
+        Object.assign(
+          row,
+          parseLegacyPeriod(
+            delivery.period,
+            holiday,
+            `${holiday.file} ${index + 2}行目の期間`,
+          ),
+        );
+        for (const column of holiday.columns.filter(
+          item => item.dateFormat && item.key !== 'periodStart' && item.key !== 'periodEnd',
+        )) {
+          row[column.key] = parseLegacyDate(
+            delivery[column.key],
+            `${holiday.file} ${index + 2}行目の${column.header}`,
+          );
+        }
+      }
       sheet.addRow(columns.map(column => row[column.key] ?? ''));
       const onlyClubColumn = columns.findIndex(column => column.key === 'onlyClub') + 1;
       sheet.getCell(index + 2, onlyClubColumn).dataValidation = {
@@ -371,10 +427,10 @@ async function createTemplates({ refresh = false } = {}) {
       ['「商品データ」シートの2行目以降を編集してください。'],
       ['Excelには商品名と、サイトに表示する納期・期間・注文日だけを記載します。'],
       ['「clubのみ」は空欄ならfalse、○を入力するとtrueです。'],
-      ['期間は開始日と終了日の2列にExcelの日付として入力してください。お盆・GWは年を含めて入力し、年末年始は年をまたぐ場合それぞれの年を入力します。'],
-      ['変換時に曜日を自動計算します。期間の両方を空欄にするとJSONでは「-」になります。'],
+      ['期間開始日・期間終了日と注文日の列はExcelの日付として入力してください。お盆・GWは年を表示せず、年末年始は年も表示します。'],
+      ['JSONに出力するすべての日付の曜日は自動計算し、曜日を()で付けます。期間の両日付を空欄にするとJSONでは「-」になります。注文日も空欄にできます。'],
       ['日付セルには日付入力規則を設定しています。Excelのバージョンによってはカレンダーが表示されますが、標準機能として常にカレンダー選択が使えるわけではありません。'],
-      ['納期・期間・注文日は文字列で入力してください（例：12/25(金)、3営業日後）。'],
+      ['納期と締切時間は文字列で入力してください（例：3営業日後、午後3時）。'],
       ['商品名は変更せず、行の並び替えや削除をしないでください。商品情報との照合に使います。'],
       ['更新後、プロジェクトのルートで npm run holiday:convert を実行すると3種類のJSONを出力します。'],
     ]);
@@ -436,12 +492,19 @@ async function readHolidayWorkbook(holiday) {
       `${label}のclubのみ`,
     );
     const delivery = {};
-    for (const column of holiday.columns.filter(
-      item => item.key !== 'periodStart' && item.key !== 'periodEnd',
-    )) {
+    for (const column of holiday.columns.filter(item => !item.dateFormat)) {
       delivery[column.key] = readExcelString(
         row,
         columnIndexes.get(column.key),
+        `${label}の${column.header}`,
+      );
+    }
+    for (const column of holiday.columns.filter(
+      item => item.dateFormat && item.key !== 'periodStart' && item.key !== 'periodEnd',
+    )) {
+      delivery[column.key] = formatDateCell(
+        getCellValue(row, columnIndexes.get(column.key)),
+        holiday,
         `${label}の${column.header}`,
       );
     }

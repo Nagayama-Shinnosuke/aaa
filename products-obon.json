@@ -1033,7 +1033,7 @@
     "obon": {
       "normalDelivery": "4営業日後",
       "deadline": "午後1時",
-      "beforeHolidayDeadline": "8/3(火)",
+      "beforeHolidayDeadline": "8/3(月)",
       "afterHolidayDeadline": "8/4(火)",
       "period": "8/7(金)～ 8/16(日)",
       "hasDelay": true
@@ -1423,8 +1423,8 @@
     "obon": {
       "normalDelivery": "21営業日後",
       "deadline": "午後1時",
-      "beforeHolidayDeadline": "7/10(木)",
-      "afterHolidayDeadline": "7/11(金)",
+      "beforeHolidayDeadline": "7/10(金)",
+      "afterHolidayDeadline": "7/11(土)",
       "period": "8/13(木)～ 8/16(日)",
       "hasDelay": true
     }
