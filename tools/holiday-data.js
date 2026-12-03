@@ -218,8 +218,10 @@ function parseLegacyPeriod(value, holiday, label) {
     throw new Error(`${label} の既存期間を読み取れません: ${value}`);
   }
   const normalized = value
+    .replace(/<br\s*\/?>/gi, ' ')
     .replace(/\uFF08/g, '(')
     .replace(/\uFF09/g, ')')
+    .normalize('NFKC')
     .trim();
   const range = normalized.split(/\s*[~\u301C\uFF5E]\s*/);
   const endpointPattern = /^(?:(\d{4})\/)?(\d{1,2})\/(\d{1,2})(?:\(([^)]*)\))?$/;
@@ -275,24 +277,18 @@ function parseLegacyPeriod(value, holiday, label) {
   };
 }
 
-function parseLegacyDate(value, label) {
+function parseLegacyDate(value, holiday, label) {
   if (value == null || value === '' || value === '-') return '';
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
     return makeDate(value.getFullYear(), value.getMonth() + 1, value.getDate(), label);
   }
-  if (typeof value !== 'string') {
+  const date = typeof value === 'string'
+    ? parseDateText(value, holiday, label)
+    : null;
+  if (!date) {
     throw new Error(`${label} の日付を読み取れません: ${value}`);
   }
-  const normalized = value
-    .replace(/\uFF08/g, '(')
-    .replace(/\uFF09/g, ')')
-    .trim();
-  const match = normalized.match(/^(?:(\d{4})\/)?(\d{1,2})\/(\d{1,2})(?:\(([^)]*)\))?$/);
-  if (!match) {
-    throw new Error(`${label} の日付を読み取れません: ${value}`);
-  }
-  const year = match[1] ? Number(match[1]) : new Date().getFullYear();
-  return makeDate(year, Number(match[2]), Number(match[3]), label);
+  return date;
 }
 
 function readOnlyClub(value, label) {
@@ -308,111 +304,43 @@ function readCategory(value, label) {
   return value;
 }
 
-function loadSourceProducts() {
-  const sourcePath = path.join(ROOT, 'products.json');
-  const source = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
-  if (!Array.isArray(source) || source.length === 0) {
-    throw new Error('products.json に商品データがありません。');
+function loadHolidayJsonProducts(holiday) {
+  const jsonPath = path.join(ROOT, `products-${holiday.key}.json`);
+  if (!fs.existsSync(jsonPath)) {
+    throw new Error(`${jsonPath} がありません。初回Excel作成には既存の休業期間JSONが必要です。`);
   }
-  return source;
+  const products = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+  if (!Array.isArray(products) || products.length === 0) {
+    throw new Error(`${path.basename(jsonPath)} に商品データがありません。`);
+  }
+  return products;
 }
 
-async function loadExistingValues(holiday, source) {
-  const inputPath = path.join(EXCEL_DIR, holiday.file);
-  if (!fs.existsSync(inputPath)) return null;
-
-  const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.readFile(inputPath);
-  const sheet = workbook.getWorksheet('商品データ');
-  if (!sheet) {
-    throw new Error(`${holiday.file} に「商品データ」シートがありません。`);
+function toTemplateRow(product, holiday, label) {
+  const delivery = product[holiday.key];
+  if (!delivery) {
+    throw new Error(`${label} に ${holiday.key} のデータがありません。`);
   }
-  const headerIndexes = new Map();
-  sheet.getRow(1).eachCell((cell, columnNumber) => {
-    headerIndexes.set(cell.value, columnNumber);
-  });
-  const oldHeaders = {
-    name: '商品名',
-    onlyClub: 'clubのみ',
-    ...Object.fromEntries(holiday.columns.map(column => [column.key, column.header])),
+  const row = {
+    name: requireString(product.name, `${label}の商品名`),
+    category: readCategory(product.category, `${label}のcategory`),
+    onlyClub: product.onlyClub ? '○' : '',
+    ...delivery,
   };
-  const legacyHeaderAliases = holiday.key === 'yearEndNewYear'
-    ? {
-      beforeHolidayDeadline: '年内最終注文日',
-      afterHolidayDeadline: '年初注文日',
-      onlyClub: 'クラブページのみ',
-    }
-    : { onlyClub: 'クラブページのみ' };
-  if (holiday.key === 'yearEndNewYear') {
-    oldHeaders.deadline = '締切時間（JSON保持用）';
+  Object.assign(row, parseLegacyPeriod(delivery.period, holiday, `${label}の期間`));
+  for (const column of holiday.columns.filter(
+    item => item.dateFormat && item.key !== 'periodStart' && item.key !== 'periodEnd',
+  )) {
+    row[column.key] = parseLegacyDate(
+      delivery[column.key],
+      holiday,
+      `${label}の${column.header}`,
+    );
   }
-  const nameColumn = headerIndexes.get(oldHeaders.name);
-  const existingValues = [];
-
-  for (let index = 0; index < source.length; index += 1) {
-    const row = sheet.getRow(index + 2);
-    if (!nameColumn || getCellValue(row, nameColumn) !== source[index].name) {
-      throw new Error(
-        `${holiday.file} の商品名・行順が products.json と異なるため、安全に更新できません。`,
-      );
-    }
-    const values = {};
-    for (const column of holiday.columns.filter(item => !item.dateFormat)) {
-      const oldColumn = headerIndexes.get(oldHeaders[column.key])
-        || headerIndexes.get(legacyHeaderAliases[column.key]);
-      if (!oldColumn) {
-        throw new Error(`${holiday.file} に「${oldHeaders[column.key]}」列がありません。`);
-      }
-      values[column.key] = getCellValue(row, oldColumn);
-    }
-    const periodStartColumn = headerIndexes.get(oldHeaders.periodStart);
-    const periodEndColumn = headerIndexes.get(oldHeaders.periodEnd);
-    if (periodStartColumn && periodEndColumn) {
-      values.periodStart = getCellValue(row, periodStartColumn);
-      values.periodEnd = getCellValue(row, periodEndColumn);
-    } else {
-      const oldPeriodColumn = headerIndexes.get(holiday.legacyPeriodHeader);
-      if (!oldPeriodColumn) {
-        throw new Error(`${holiday.file} に期間列「${holiday.legacyPeriodHeader}」がありません。`);
-      }
-      Object.assign(
-        values,
-        parseLegacyPeriod(
-          getCellValue(row, oldPeriodColumn),
-          holiday,
-          `${holiday.file} ${index + 2}行目`,
-        ),
-      );
-    }
-    for (const column of holiday.columns.filter(
-      item => item.dateFormat && item.key !== 'periodStart' && item.key !== 'periodEnd',
-    )) {
-      const oldColumn = headerIndexes.get(oldHeaders[column.key])
-        || headerIndexes.get(legacyHeaderAliases[column.key]);
-      if (!oldColumn) {
-        throw new Error(`${holiday.file} に「${oldHeaders[column.key]}」列がありません。`);
-      }
-      values[column.key] = parseLegacyDate(
-        getCellValue(row, oldColumn),
-        `${holiday.file} ${index + 2}行目の${column.header}`,
-      );
-    }
-    const onlyClubColumn = headerIndexes.get(oldHeaders.onlyClub)
-      || headerIndexes.get(legacyHeaderAliases.onlyClub);
-    values.onlyClub = onlyClubColumn
-      ? getCellValue(row, onlyClubColumn)
-      : (source[index].onlyClub ? '○' : '');
-    const categoryColumn = headerIndexes.get(oldHeaders.category);
-    values.category = categoryColumn
-      ? getCellValue(row, categoryColumn)
-      : source[index].category;
-    existingValues.push(values);
-  }
-  return existingValues;
+  return row;
 }
 
 async function createTemplates({ refresh = false } = {}) {
-  const source = loadSourceProducts();
   fs.mkdirSync(EXCEL_DIR, { recursive: true });
 
   for (const holiday of HOLIDAYS) {
@@ -420,7 +348,12 @@ async function createTemplates({ refresh = false } = {}) {
     if (fs.existsSync(outputPath) && !refresh) {
       throw new Error(`${outputPath} はすでに存在します。上書きしないため処理を中止しました。`);
     }
-    const existingValues = refresh ? await loadExistingValues(holiday, source) : null;
+    const products = refresh
+      ? await readHolidayWorkbook(holiday)
+      : loadHolidayJsonProducts(holiday);
+    const templateRows = products.map((product, index) => (
+      toTemplateRow(product, holiday, `${holiday.file} ${index + 2}行目`)
+    ));
     const columns = getColumns(holiday);
     const workbook = new ExcelJS.Workbook();
     workbook.creator = 'Holiday delivery data converter';
@@ -438,7 +371,7 @@ async function createTemplates({ refresh = false } = {}) {
     sheet.views = [{ state: 'frozen', ySplit: 1 }];
     sheet.autoFilter = {
       from: { row: 1, column: 1 },
-      to: { row: source.length + 1, column: columns.length },
+      to: { row: templateRows.length + 1, column: columns.length },
     };
     sheet.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
     sheet.getRow(1).fill = {
@@ -447,36 +380,7 @@ async function createTemplates({ refresh = false } = {}) {
       fgColor: { argb: 'FF24527A' },
     };
 
-    source.forEach((product, index) => {
-      const delivery = product[holiday.key];
-      if (!delivery) {
-        throw new Error(`${product.name} に ${holiday.key} のデータがありません。`);
-      }
-      const row = {
-        name: product.name,
-        category: product.category,
-        onlyClub: product.onlyClub ? '○' : '',
-        ...delivery,
-        ...(existingValues ? existingValues[index] : {}),
-      };
-      if (!existingValues) {
-        Object.assign(
-          row,
-          parseLegacyPeriod(
-            delivery.period,
-            holiday,
-            `${holiday.file} ${index + 2}行目の期間`,
-          ),
-        );
-        for (const column of holiday.columns.filter(
-          item => item.dateFormat && item.key !== 'periodStart' && item.key !== 'periodEnd',
-        )) {
-          row[column.key] = parseLegacyDate(
-            delivery[column.key],
-            `${holiday.file} ${index + 2}行目の${column.header}`,
-          );
-        }
-      }
+    templateRows.forEach((row, index) => {
       sheet.addRow(columns.map(column => row[column.key] ?? ''));
       const onlyClubColumn = columns.findIndex(column => column.key === 'onlyClub') + 1;
       sheet.getCell(index + 2, onlyClubColumn).dataValidation = {
@@ -535,7 +439,7 @@ async function createTemplates({ refresh = false } = {}) {
     guide.eachRow(row => { row.height = 30; });
 
     await workbook.xlsx.writeFile(outputPath);
-    console.log(`${refresh ? '更新' : '作成'}: ${path.relative(ROOT, outputPath)} (${source.length} 商品)`);
+    console.log(`${refresh ? '更新' : '作成'}: ${path.relative(ROOT, outputPath)} (${templateRows.length} 商品)`);
   }
 }
 
@@ -558,20 +462,21 @@ async function readHolidayWorkbook(holiday) {
     throw new Error(`${holiday.file} の1行目の見出しがテンプレートと異なります。`);
   }
 
-  const source = loadSourceProducts();
   const columnIndexes = new Map(columns.map((column, index) => [column.key, index + 1]));
   const products = [];
-  for (let index = 0; index < source.length; index += 1) {
-    const rowNumber = index + 2;
+  for (let rowNumber = 2; rowNumber <= sheet.rowCount; rowNumber += 1) {
     const row = sheet.getRow(rowNumber);
+    const isEmptyRow = columns.every(column => {
+      const value = getCellValue(row, columnIndexes.get(column.key));
+      return value == null || value === '';
+    });
+    if (isEmptyRow) continue;
+
     const label = `${holiday.file} ${rowNumber}行目`;
     const name = requireString(
       getCellValue(row, columnIndexes.get('name')),
       `${label}の商品名`,
     );
-    if (name !== source[index].name) {
-      throw new Error(`${label}の商品名・行順が products.json と一致しません。`);
-    }
     const category = readCategory(
       getCellValue(row, columnIndexes.get('category')),
       `${label}のcategory`,
@@ -613,6 +518,9 @@ async function readHolidayWorkbook(holiday) {
     });
   }
 
+  if (products.length === 0) {
+    throw new Error(`${holiday.file} に商品データがありません。`);
+  }
   return products;
 }
 
