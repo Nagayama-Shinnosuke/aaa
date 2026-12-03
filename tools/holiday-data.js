@@ -103,25 +103,69 @@ function makeDate(year, month, day, label) {
   return date;
 }
 
-function readExcelDate(cell, label) {
-  const value = getValue(cell);
-  if (value instanceof Date && !Number.isNaN(value.getTime())) {
-    return makeDate(value.getFullYear(), value.getMonth() + 1, value.getDate(), label);
+function inferDateYear(month, day, weekday, label) {
+  const currentYear = new Date().getFullYear();
+  const matchingYears = [];
+  for (let year = currentYear - 20; year <= currentYear + 20; year += 1) {
+    let candidate;
+    try {
+      candidate = makeDate(year, month, day, label);
+    } catch (error) {
+      continue;
+    }
+    if (!weekday || WEEKDAYS[candidate.getDay()] === weekday) {
+      matchingYears.push(year);
+    }
   }
-  if (typeof value === 'number' && Number.isFinite(value)) {
-    const serialDay = Math.floor(value);
+  matchingYears.sort((a, b) => Math.abs(a - currentYear) - Math.abs(b - currentYear));
+  if (matchingYears.length === 0) {
+    throw new Error(`${label} の日付から年を判断できません。`);
+  }
+  return matchingYears[0];
+}
+
+function parseDateText(value, holiday, label) {
+  const normalized = value.normalize('NFKC').trim();
+  const numericSerial = normalized.match(/^\d{5}(?:\.\d+)?$/);
+  if (numericSerial) {
+    const serialDay = Math.floor(Number(normalized));
     if (serialDay >= 36526 && serialDay <= 73415) {
       const date = new Date(1899, 11, 30 + serialDay);
       return makeDate(date.getFullYear(), date.getMonth() + 1, date.getDate(), label);
     }
   }
+
+  const dateParts = normalized.match(
+    /^(?:(\d{4})\s*(?:[./-]|年)\s*)?(\d{1,2})\s*(?:[./-]|月)\s*(\d{1,2})\s*日?\s*(?:\(\s*([日月火水木金土])\s*\))?$/,
+  );
+  if (!dateParts) return null;
+
+  const month = Number(dateParts[2]);
+  const day = Number(dateParts[3]);
+  const weekday = dateParts[4] || null;
+  const year = dateParts[1]
+    ? Number(dateParts[1])
+    : holiday.includeYear
+      ? null
+      : inferDateYear(month, day, weekday, label);
+  if (year == null) {
+    throw new Error(`${label} は年も含めて入力してください。`);
+  }
+  return makeDate(year, month, day, label);
+}
+
+function readExcelDate(cell, label, holiday) {
+  const value = getValue(cell);
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return makeDate(value.getFullYear(), value.getMonth() + 1, value.getDate(), label);
+  }
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    const date = parseDateText(String(value), holiday, label);
+    if (date) return date;
+  }
   if (typeof value === 'string') {
-    const fullDate = value.trim().match(
-      /^(\d{4})[/-](\d{1,2})[/-](\d{1,2})(?:\([日月火水木金土]\))?$/,
-    );
-    if (fullDate) {
-      return makeDate(Number(fullDate[1]), Number(fullDate[2]), Number(fullDate[3]), label);
-    }
+    const date = parseDateText(value, holiday, label);
+    if (date) return date;
   }
   const storedValue = value instanceof Date
     ? value.toISOString()
@@ -150,8 +194,8 @@ function formatPeriod(startCell, endCell, holiday, label) {
     throw new Error(`${label} は開始日と終了日の両方を入力してください。`);
   }
 
-  const startDate = readExcelDate(startCell, `${label}の開始日`);
-  const endDate = readExcelDate(endCell, `${label}の終了日`);
+  const startDate = readExcelDate(startCell, `${label}の開始日`, holiday);
+  const endDate = readExcelDate(endCell, `${label}の終了日`, holiday);
   if (endDate < startDate) {
     throw new Error(`${label} の終了日は開始日以降の日付にしてください。`);
   }
@@ -163,7 +207,7 @@ function formatPeriod(startCell, endCell, holiday, label) {
 function formatDateCell(cell, holiday, label) {
   const value = getValue(cell);
   if (value == null || value === '' || value === '-') return '-';
-  return formatPeriodDate(readExcelDate(cell, label), holiday.includeYear);
+  return formatPeriodDate(readExcelDate(cell, label, holiday), holiday.includeYear);
 }
 
 function parseLegacyPeriod(value, holiday, label) {
