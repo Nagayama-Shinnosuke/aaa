@@ -69,9 +69,16 @@ function requireString(value, label) {
 }
 
 function getCellValue(row, columnIndex) {
-  const value = row.getCell(columnIndex).value;
+  return getValue(row.getCell(columnIndex));
+}
+
+function getValue(cell) {
+  const value = cell.value;
   if (value && typeof value === 'object' && 'text' in value) {
     return value.text;
+  }
+  if (value && typeof value === 'object' && 'result' in value) {
+    return value.result;
   }
   return value;
 }
@@ -96,17 +103,34 @@ function makeDate(year, month, day, label) {
   return date;
 }
 
-function readExcelDate(value, label) {
+function readExcelDate(cell, label) {
+  const value = getValue(cell);
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
     return makeDate(value.getFullYear(), value.getMonth() + 1, value.getDate(), label);
   }
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    const serialDay = Math.floor(value);
+    if (serialDay >= 36526 && serialDay <= 73415) {
+      const date = new Date(1899, 11, 30 + serialDay);
+      return makeDate(date.getFullYear(), date.getMonth() + 1, date.getDate(), label);
+    }
+  }
   if (typeof value === 'string') {
-    const fullDate = value.trim().match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/);
+    const fullDate = value.trim().match(
+      /^(\d{4})[/-](\d{1,2})[/-](\d{1,2})(?:\([日月火水木金土]\))?$/,
+    );
     if (fullDate) {
       return makeDate(Number(fullDate[1]), Number(fullDate[2]), Number(fullDate[3]), label);
     }
   }
-  throw new Error(`${label} はExcelの日付形式で入力してください。`);
+  const storedValue = value instanceof Date
+    ? value.toISOString()
+    : JSON.stringify(value);
+  throw new Error(
+    `${label}（セル ${cell.address}）は日付として認識できません。`
+    + `保存値=${storedValue ?? '空欄'}、セル型=${cell.type}、表示形式=${cell.numFmt}。`
+    + 'Excelの日付として入力し直してください。',
+  );
 }
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
@@ -116,7 +140,9 @@ function formatPeriodDate(date, includeYear) {
   return `${prefix}${date.getMonth() + 1}/${date.getDate()}(${WEEKDAYS[date.getDay()]})`;
 }
 
-function formatPeriod(start, end, holiday, label) {
+function formatPeriod(startCell, endCell, holiday, label) {
+  const start = getValue(startCell);
+  const end = getValue(endCell);
   const emptyStart = start == null || start === '' || start === '-';
   const emptyEnd = end == null || end === '' || end === '-';
   if (emptyStart && emptyEnd) return '-';
@@ -124,8 +150,8 @@ function formatPeriod(start, end, holiday, label) {
     throw new Error(`${label} は開始日と終了日の両方を入力してください。`);
   }
 
-  const startDate = readExcelDate(start, `${label}の開始日`);
-  const endDate = readExcelDate(end, `${label}の終了日`);
+  const startDate = readExcelDate(startCell, `${label}の開始日`);
+  const endDate = readExcelDate(endCell, `${label}の終了日`);
   if (endDate < startDate) {
     throw new Error(`${label} の終了日は開始日以降の日付にしてください。`);
   }
@@ -134,9 +160,10 @@ function formatPeriod(start, end, holiday, label) {
   return holiday.includeYear ? `${startText}～<br>${endText}` : `${startText}～ ${endText}`;
 }
 
-function formatDateCell(value, holiday, label) {
+function formatDateCell(cell, holiday, label) {
+  const value = getValue(cell);
   if (value == null || value === '' || value === '-') return '-';
-  return formatPeriodDate(readExcelDate(value, label), holiday.includeYear);
+  return formatPeriodDate(readExcelDate(cell, label), holiday.includeYear);
 }
 
 function parseLegacyPeriod(value, holiday, label) {
@@ -521,14 +548,14 @@ async function readHolidayWorkbook(holiday) {
       item => item.dateFormat && item.key !== 'periodStart' && item.key !== 'periodEnd',
     )) {
       delivery[column.key] = formatDateCell(
-        getCellValue(row, columnIndexes.get(column.key)),
+        row.getCell(columnIndexes.get(column.key)),
         holiday,
         `${label}の${column.header}`,
       );
     }
     delivery.period = formatPeriod(
-      getCellValue(row, columnIndexes.get('periodStart')),
-      getCellValue(row, columnIndexes.get('periodEnd')),
+      row.getCell(columnIndexes.get('periodStart')),
+      row.getCell(columnIndexes.get('periodEnd')),
       holiday,
       `${label}の期間`,
     );
