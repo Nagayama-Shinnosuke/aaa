@@ -4,6 +4,7 @@ const ExcelJS = require('exceljs');
 
 const ROOT = path.join(__dirname, '..');
 const EXCEL_DIR = path.join(ROOT, 'excel');
+const CATEGORIES = ['print', 'naire', 'hanko'];
 const HOLIDAYS = [
   {
     key: 'obon',
@@ -55,6 +56,7 @@ function getColumns(holiday) {
   return [
     { key: 'name', header: '商品名', width: 48 },
     ...holiday.columns.map(column => ({ ...column, width: 24 })),
+    { key: 'category', header: 'category', width: 16 },
     { key: 'onlyClub', header: 'clubのみ', width: 14 },
   ];
 }
@@ -228,6 +230,13 @@ function readOnlyClub(value, label) {
   throw new Error(`${label} は空欄または「○」で入力してください。`);
 }
 
+function readCategory(value, label) {
+  if (typeof value !== 'string' || !CATEGORIES.includes(value)) {
+    throw new Error(`${label} は ${CATEGORIES.join('、')} のいずれかを選択してください。`);
+  }
+  return value;
+}
+
 function loadSourceProducts() {
   const sourcePath = path.join(ROOT, 'products.json');
   const source = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
@@ -322,6 +331,10 @@ async function loadExistingValues(holiday, source) {
     values.onlyClub = onlyClubColumn
       ? getCellValue(row, onlyClubColumn)
       : (source[index].onlyClub ? '○' : '');
+    const categoryColumn = headerIndexes.get(oldHeaders.category);
+    values.category = categoryColumn
+      ? getCellValue(row, categoryColumn)
+      : source[index].category;
     existingValues.push(values);
   }
   return existingValues;
@@ -370,6 +383,7 @@ async function createTemplates({ refresh = false } = {}) {
       }
       const row = {
         name: product.name,
+        category: product.category,
         onlyClub: product.onlyClub ? '○' : '',
         ...delivery,
         ...(existingValues ? existingValues[index] : {}),
@@ -399,6 +413,16 @@ async function createTemplates({ refresh = false } = {}) {
         allowBlank: true,
         formulae: ['"○"'],
       };
+      const categoryColumn = columns.findIndex(column => column.key === 'category') + 1;
+      sheet.getCell(index + 2, categoryColumn).dataValidation = {
+        type: 'list',
+        allowBlank: false,
+        formulae: [`"${CATEGORIES.join(',')}"`],
+        showErrorMessage: true,
+        errorStyle: 'stop',
+        errorTitle: 'categoryを確認してください',
+        error: `categoryは ${CATEGORIES.join('、')} から選択してください。`,
+      };
       columns.forEach((column, columnIndex) => {
         if (!column.dateFormat) return;
         sheet.getCell(index + 2, columnIndex + 1).dataValidation = {
@@ -426,6 +450,7 @@ async function createTemplates({ refresh = false } = {}) {
       [`${holiday.label}の納期データ入力用ファイルです。`],
       ['「商品データ」シートの2行目以降を編集してください。'],
       ['Excelには商品名と、サイトに表示する納期・期間・注文日だけを記載します。'],
+      ['category列はprint、naire、hankoから選択してください。選択した値をJSONへ出力します。'],
       ['「clubのみ」は空欄ならfalse、○を入力するとtrueです。'],
       ['期間開始日・期間終了日と注文日の列はExcelの日付として入力してください。お盆・GWは年を表示せず、年末年始は年も表示します。'],
       ['JSONに出力するすべての日付の曜日は自動計算し、曜日を()で付けます。期間の両日付を空欄にするとJSONでは「-」になります。注文日も空欄にできます。'],
@@ -463,16 +488,6 @@ async function readHolidayWorkbook(holiday) {
   }
 
   const source = loadSourceProducts();
-  const productMetadata = new Map();
-  for (const product of source) {
-    const metadata = { category: product.category };
-    const existing = productMetadata.get(product.name);
-    if (existing && existing.category !== metadata.category) {
-      throw new Error(`${product.name} のカテゴリーが商品データ内で一致しません。`);
-    }
-    productMetadata.set(product.name, metadata);
-  }
-
   const columnIndexes = new Map(columns.map((column, index) => [column.key, index + 1]));
   const products = [];
   for (let index = 0; index < source.length; index += 1) {
@@ -486,7 +501,10 @@ async function readHolidayWorkbook(holiday) {
     if (name !== source[index].name) {
       throw new Error(`${label}の商品名・行順が products.json と一致しません。`);
     }
-    const metadata = productMetadata.get(name);
+    const category = readCategory(
+      getCellValue(row, columnIndexes.get('category')),
+      `${label}のcategory`,
+    );
     const onlyClub = readOnlyClub(
       getCellValue(row, columnIndexes.get('onlyClub')),
       `${label}のclubのみ`,
@@ -519,7 +537,7 @@ async function readHolidayWorkbook(holiday) {
     products.push({
       name,
       onlyClub,
-      category: metadata.category,
+      category,
       [holiday.key]: delivery,
     });
   }
